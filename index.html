@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МЯУР - котокафе, где варят мурчание</title>
+<style>
+  /* Базовые переменные и сброс */
+  :root {
+    --bg: #1a1614;
+    --bg-card: #26201c;
+    --bg-card-2: #2f2823;
+    --accent: #e0b47a;
+    --accent-hover: #ecc38d;
+    --text: #f5ede0;
+    --text-dim: #b8ad9e;
+    --radius: 18px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* Шапка */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(26, 22, 20, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #2a2420;
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0;
+  }
+  .logo {
+    font-size: 26px; font-weight: 800; letter-spacing: 1px;
+    color: var(--accent);
+  }
+  .logo span { margin-right: 6px; }
+  .menu { display: flex; gap: 28px; }
+  .menu a {
+    font-size: 15px; color: var(--text-dim);
+    transition: color 0.2s;
+  }
+  .menu a:hover { color: var(--accent); }
+
+  /* Главный экран */
+  .hero {
+    padding: 80px 0 100px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 50px; align-items: center;
+  }
+  .hero h1 {
+    font-size: 56px; line-height: 1.1; font-weight: 800;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    color: var(--accent); font-style: normal;
+  }
+  .slogan {
+    font-size: 20px; color: var(--text-dim);
+    margin-bottom: 32px;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--accent); color: #1a1614;
+    padding: 16px 34px; border-radius: 999px;
+    font-weight: 700; font-size: 16px;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(224, 180, 122, 0.25);
+  }
+  .btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(224, 180, 122, 0.35);
+  }
+  .hero-img {
+    width: 100%; aspect-ratio: 1/1;
+    border-radius: var(--radius);
+    object-fit: cover;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+
+  /* Общие секции */
+  section { padding: 80px 0; }
+  .section-title {
+    font-size: 38px; font-weight: 800;
+    text-align: center; margin-bottom: 14px;
+  }
+  .section-title em { color: var(--accent); font-style: normal; }
+  .section-sub {
+    text-align: center; color: var(--text-dim);
+    margin-bottom: 50px; font-size: 17px;
+  }
+
+  /* Карточки "Почему мы" */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .why-card {
+    background: var(--bg-card);
+    padding: 32px 26px;
+    border-radius: var(--radius);
+    border: 1px solid #332b25;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .why-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+  }
+  .why-icon {
+    width: 54px; height: 54px;
+    background: var(--bg-card-2);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin-bottom: 18px;
+  }
+  .why-card h3 {
+    font-size: 20px; margin-bottom: 10px; color: var(--accent);
+  }
+  .why-card p { color: var(--text-dim); font-size: 15px; }
+
+  /* Тарифы */
+  .prices { background: #16120f; }
+  .price-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .price-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 34px 28px;
+    border: 1px solid #332b25;
+    display: flex; flex-direction: column;
+    transition: transform 0.25s;
+  }
+  .price-card:hover { transform: translateY(-6px); }
+  .price-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, #2f2823 0%, #26201c 100%);
+  }
+  .price-name {
+    font-size: 22px; font-weight: 700; margin-bottom: 6px;
+  }
+  .price-desc { color: var(--text-dim); font-size: 14px; margin-bottom: 22px; }
+  .price-value {
+    font-size: 40px; font-weight: 800; color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .price-value small { font-size: 16px; color: var(--text-dim); font-weight: 500; }
+  .price-list {
+    list-style: none; margin: 20px 0 28px; flex-grow: 1;
+  }
+  .price-list li {
+    padding: 8px 0; color: var(--text-dim); font-size: 15px;
+    border-bottom: 1px dashed #3a312b;
+  }
+  .price-list li::before { content: "- "; color: var(--accent); }
+  .price-card .btn { width: 100%; text-align: center; }
+
+  /* Отзывы */
+  .review-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review {
+    background: var(--bg-card);
+    padding: 28px;
+    border-radius: var(--radius);
+    border: 1px solid #332b25;
+  }
+  .review-text { font-size: 15px; margin-bottom: 18px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--accent); color: #1a1614;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+  }
+  .review-name { font-weight: 700; font-size: 15px; }
+  .review-meta { font-size: 13px; color: var(--text-dim); }
+
+  /* Подвал */
+  footer {
+    background: #14110f;
+    padding: 50px 0 30px;
+    border-top: 1px solid #2a2420;
+  }
+  .foot-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px; margin-bottom: 30px;
+  }
+  .foot-col h4 {
+    color: var(--accent); font-size: 16px;
+    margin-bottom: 14px;
+  }
+  .foot-col p, .foot-col a {
+    color: var(--text-dim); font-size: 14px;
+    display: block; margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+  .foot-col a:hover { color: var(--accent); }
+  .copy {
+    text-align: center; color: #6a5f53;
+    font-size: 13px; padding-top: 20px;
+    border-top: 1px solid #2a2420;
+  }
+
+  /* Адаптив */
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding: 50px 0 70px; }
+    .hero h1 { font-size: 40px; }
+    .why-grid, .price-grid, .review-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; gap: 24px; }
+    .menu { gap: 16px; }
+    .section-title { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Шапка с логотипом и меню -->
+<header>
+  <div class="container nav">
+    <div class="logo"><span>🐾</span>МЯУР</div>
+    <nav class="menu">
+      <a href="#why">О нас</a>
+      <a href="#prices">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Главный экран -->
+<section class="hero container">
+  <div>
+    <h1>Кофе, <em>который мурчит</em></h1>
+    <p class="slogan">Мурчим. Варим. Обнимаем. Место, где можно выдохнуть после школы, учёбы и рабочей недели.</p>
+    <a href="#prices" class="btn">Оставить заявку</a>
+  </div>
+  <!-- Картинка лежит рядом с index.html под именем cat.jpg -->
+  <img src="CAT.jpeg" alt="Кот в кафе МЯУР" class="hero-img">
+</section>
+
+<!-- Блок "Почему мы" -->
+<section id="why">
+  <div class="container">
+    <h2 class="section-title">Почему <em>МЯУР</em></h2>
+    <p class="section-sub">Три причины прийти и остаться</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🐈</div>
+        <h3>12 котов из приюта</h3>
+        <p>Каждого из них можно забрать домой. Мы помогаем хвостатым найти свою семью.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">☕</div>
+        <h3>Антистресс после школы</h3>
+        <p>Часы тишины, мурчания и латте. Идеально, чтобы перезагрузиться между уроками.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">❤</div>
+        <h3>Помогаем приюту</h3>
+        <p>Часть выручки идёт на корм и лечение котов. Ты пьёшь кофе - они получают заботу.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Блок "Цены" -->
+<section id="prices" class="prices">
+  <div class="container">
+    <h2 class="section-title">Тарифы <em>мурчания</em></h2>
+    <p class="section-sub">Выбирай формат под своё настроение</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-name">Мур-час</div>
+        <div class="price-desc">Быстрая перезагрузка</div>
+        <div class="price-value">300<small>₽</small></div>
+        <ul class="price-list">
+          <li>1 час с котами</li>
+          <li>Кофе или чай на выбор</li>
+          <li>Wi-Fi и розетки</li>
+        </ul>
+        <a href="#" class="btn">Выбрать</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-name">Мур-вечер</div>
+        <div class="price-desc">Хит среди гостей</div>
+        <div class="price-value">700<small>₽</small></div>
+        <ul class="price-list">
+          <li>3 часа с котами</li>
+          <li>Кофе + десерт</li>
+          <li>Фотозона с хвостатыми</li>
+          <li>Скидка 10% на мерч</li>
+        </ul>
+        <a href="#" class="btn">Выбрать</a>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Мур-семья</div>
+        <div class="price-desc">Для компании до 4 человек</div>
+        <div class="price-value">1500<small>₽</small></div>
+        <ul class="price-list">
+          <li>4 часа с котами</li>
+          <li>4 напитка + 2 десерта</li>
+          <li>Настолки в подарок</li>
+        </ul>
+        <a href="#" class="btn">Выбрать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Блок "Отзывы" -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Что говорят <em>гости</em></h2>
+    <p class="section-sub">Реальные истории из МЯУРа</p>
+    <div class="review-grid">
+      <div class="review">
+        <p class="review-text">"Прихожу после школы - и как будто в другую реальность попадаю. Кот Барсик сразу на колени ложится, и всё, экзамены подождут."</p>
+        <div class="review-author">
+          <div class="review-avatar">А</div>
+          <div>
+            <div class="review-name">Алина, 14 лет</div>
+            <div class="review-meta">школьница</div>
+          </div>
+        </div>
+      </div>
+      <div class="review">
+        <p class="review-text">"Взял тариф Мур-вечер с девушкой. В итоге забрали домой кота Рыжика. Кофе тут, кстати, лучше, чем во многих кофейнях города."</p>
+        <div class="review-author">
+          <div class="review-avatar">Д</div>
+          <div>
+            <div class="review-name">Дима, 23 года</div>
+            <div class="review-meta">студент</div>
+          </div>
+        </div>
+      </div>
+      <div class="review">
+        <p class="review-text">"Водим сюда дочку каждые выходные. Она сначала за котами, а я за тишиной и нормальным капучино. Честно, наше семейное место."</p>
+        <div class="review-author">
+          <div class="review-avatar">Е</div>
+          <div>
+            <div class="review-name">Елена, 36 лет</div>
+            <div class="review-meta">мама двоих детей</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Подвал -->
+<footer id="contacts">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>МЯУР</h4>
+        <p>Котокафе, где варят мурчание. Приходи за кофе - уходи с котом.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Контакты</h4>
+        <a href="tel:+79001234567">+7 900 123-45-67</a>
+        <p>ул. Кошачья, 9</p>
+        <p>ежедневно 10:00 - 22:00</p>
+      </div>
+      <div class="foot-col">
+        <h4>Соцсети</h4>
+        <a href="#">Telegram</a>
+        <a href="#">VK</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 МЯУР. Все коты защищены.</div>
+  </div>
+</footer>
+
+</body>
+</html>
